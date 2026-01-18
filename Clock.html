@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This project is a simple and interactive Digital Date and Clock created using HTML, CSS, and JavaScript. it dsiplay the current time and date in real time updates every second automatically. The clock allows users to swicth between 12-hour and 24-hour formats, shrow or hide second, and enable dark light mode for better visual comfort. The desgin is clean, modern, and responsive, usin CSS variables for smooth theme changes. This project is useful for understanding JavaScript date handling, DOM manipulation, and basic UL interactivity. ">
+    <title>Date and Clock!</title>
+    <style>
+        :root{
+            --bg:#ffffff;
+            --text:#222;
+            --card:#f1f1f1;
+        }
+        .dark{
+            --bg:#121212;
+            --text:#F6FEAA;
+            --card:#1e1e1e;
+        }
+        body{
+            margin: 0;
+            height: 100vh;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        .clock{
+            background: var(--card);
+            padding: 40px 60px;
+            border-radius: 15px;
+            text-align: center;
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(0, 0, 0,0.2);
+        }
+        #time{
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        #date{
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .controls button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #029115;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .controls button:hover{
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock">
+        <h1 id="time">00:00:00</h1>
+        <p id="date">Loading....</p>
+
+        <div class="controls">
+            <button id="hour">24 Hour</button>
+            <button id="second">Hide Seconds</button>
+            <button id="darkmode">Dark Mode</button>
+        </div>
+    </div>
+<script>
+let is24Hour = false;
+let showSeconds = true;
+let darkMode = false;
+
+function updateClock() {
+    const now = new Date();
+
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+    let ampm = "";
+
+    if (!is24Hour) {
+        ampm = hours >= 12 ? " PM" : " AM";
+        hours = hours % 12 || 12;
+    }
+
+    hours = String(hours).padStart(2, "0");
+    minutes = String(minutes).padStart(2, "0");
+    seconds = String(seconds).padStart(2, "0");
+
+    let time = `${hours}:${minutes}`;
+    if (showSeconds) time += `:${seconds}`;
+    time += ampm;
+
+    document.getElementById("time").innerText = time;
+
+    const options = {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    };
+
+    document.getElementById("date").innerText =
+        now.toLocaleDateString("en-US", options);
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// 12 / 24 Hour
+document.getElementById("hour").onclick = () => {
+    is24Hour = !is24Hour;
+    document.getElementById("hour").innerText =
+        is24Hour ? "12 Hour" : "24 Hour";
+};
+
+// Seconds toggle
+document.getElementById("second").onclick = () => {
+    showSeconds = !showSeconds;
+    document.getElementById("second").innerText =
+        showSeconds ? "Hide Seconds" : "Show Seconds";
+};
+
+// Dark / Light mode
+document.getElementById("darkmode").onclick = () => {
+    darkMode = !darkMode;
+    document.body.classList.toggle("dark");
+    document.getElementById("darkmode").innerText =
+        darkMode ? "Light Mode" : "Dark Mode";
+};
+</script>
+
+</body>
+</html>
